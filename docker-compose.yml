@@ -1,0 +1,9 @@
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: marcel
+      POSTGRES_PASSWORD: duda
+      POSTGRES_DB: dev
+    ports:
+      - "5433:5432"
