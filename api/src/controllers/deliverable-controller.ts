@@ -1,6 +1,9 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { createDeliverableSchema } from "../schemas/deliverable-schema.js";
-import { createDeliverable } from "../services/deliverable-service.js";
+import {
+  createDeliverable,
+  listDeliverables,
+} from "../services/deliverable-service.js";
 
 export async function postDeliverable(
   request: FastifyRequest,
@@ -15,4 +18,12 @@ export async function postDeliverable(
 
   const deliverable = await createDeliverable(parsed.data);
   return reply.code(201).send(deliverable);
+}
+
+export async function getDeliverables(
+  _request: FastifyRequest,
+  reply: FastifyReply,
+) {
+  const deliverables = await listDeliverables();
+  return reply.code(200).send(deliverables);
 }
