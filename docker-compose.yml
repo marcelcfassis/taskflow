@@ -2,8 +2,8 @@ services:
   db:
     image: postgres:19
     environment:
-      POSTGRES_USER: marcel
-      POSTGRES_PASSWORD: duda
-      POSTGRES_DB: dev
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
     ports:
       - "5433:5432"
