@@ -22,3 +22,14 @@ export async function listDeliverables() {
 
   return result.rows;
 }
+
+export async function updateDeliverableStatus(id: string, status: string) {
+  const result = await pool.query(
+    `UPDATE deliverables
+     SET status = $2, updated_at = now()
+     WHERE id = $1
+     RETURNING id, title, description, status, created_at, updated_at`,
+    [id, status],
+  );
+  return result.rows[0] ?? null;
+}

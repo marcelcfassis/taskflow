@@ -1,4 +1,4 @@
-import type { Deliverable } from "../types/deliverable";
+import type { Deliverable, DeliverableStatus } from "../types/deliverable";
 
 export interface CreateDeliverableBody {
   title: string;
@@ -6,7 +6,7 @@ export interface CreateDeliverableBody {
 }
 
 export async function fetchDeliverables(): Promise<Deliverable[]> {
-  const response = await fetch("api/deliverables");
+  const response = await fetch("/api/deliverables");
   if (!response.ok) {
     throw new Error(`Falha ao listar entregas: ${response.status}`);
   }
@@ -23,6 +23,21 @@ export async function createDeliverable(
   });
   if (!response.ok) {
     throw new Error(`Falha ao criar entrega: ${response.status}`);
+  }
+  return (await response.json()) as Deliverable;
+}
+
+export async function updateDeliverableStatus(
+  id: string,
+  status: DeliverableStatus,
+): Promise<Deliverable> {
+  const response = await fetch(`/api/deliverables/${id}/status`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status }),
+  });
+  if (!response.ok) {
+    throw new Error(`Falha ao atualizar status: ${response.status}`);
   }
   return (await response.json()) as Deliverable;
 }

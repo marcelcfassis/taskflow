@@ -6,3 +6,13 @@ export const createDeliverableSchema = z.object({
 });
 
 export type CreateDeliverableInput = z.infer<typeof createDeliverableSchema>;
+
+export const deliverableIdParamsSchema = z.object({
+  id: z.uuid(),
+});
+
+export const updateStatusSchema = z.object({
+  status: z.enum(["todo", "doing", "done"]),
+});
+
+export type UpdateStatusInput = z.infer<typeof updateStatusSchema>;

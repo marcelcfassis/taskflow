@@ -5,6 +5,6 @@ export interface Deliverable {
   title: string;
   description: string | null;
   status: DeliverableStatus;
-  crated_at: string;
+  created_at: string;
   updated_at: string;
 }
